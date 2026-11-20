@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "wish-architectural-cad"
-version = "0.2.0"
+version = "0.2.1"
 description = "Generate editable architectural plans, elevations, and sections from JSON"
 readme = "README.md"
 requires-python = ">=3.10"

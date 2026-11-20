@@ -16,3 +16,9 @@ description: Generate architectural floor plans, elevations, sections and, on Wi
 - For a linked SketchUp model, CAD drawings and presentation board, use the [Windows setup](docs/windows-suite.md). Verify that the correct bridge responds to the status command.
 - Run the build with a new output directory. Include the Photoshop flag when a layered PSD is requested and the AutoCAD flag when native DXF readback is requested.
 - Stop if the active SketchUp model has unsaved changes. Read the root report and check the model, drawings and board before reporting delivery.
+
+## Troubleshooting and feedback
+
+- Read `report.json` and reproduce the failure using the bundled example or a sanitized fixture in a new output directory. Try a targeted local fix if appropriate, then rerun the same case. If a save or a write has an unknown outcome, check the application state and existing files before retrying.
+- When the published version still has a project defect, prepare an upstream report even if a local fix or workaround succeeds. Follow the [feedback guide](CONTRIBUTING.md) for deduplication and include version, environment, reproduction, expected and actual outcomes, and what was tried.
+- Public reports use synthetic or redacted evidence. Show the draft to the operator and submit it to GitHub only with their explicit approval. If submission is unavailable, return the draft and the [Bug report form](https://github.com/huchuhang666/wish-architectural-cad/issues/new?template=bug_report.yml).

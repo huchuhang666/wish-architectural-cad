@@ -1,0 +1,61 @@
+name: Bug 反馈 / Bug report
+description: 报告安装、制图、建模或展板中遇到的问题。
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        GitHub Issue 是公开的。请先搜索现有反馈，再用虚构或脱敏的样例报告问题。发布版的缺陷即使已经找到临时绕法，也欢迎报告。
+  - type: input
+    id: version
+    attributes:
+      label: 出错版本
+      placeholder: "例如 v0.2.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: stage
+    attributes:
+      label: 出错阶段
+      options:
+        - 安装、Skill 或 MCP
+        - 规格检查
+        - CAD 出图或 AutoCAD 读回
+        - SketchUp 建模或保存重开
+        - 展板 PNG 或 Photoshop PSD
+        - 其他
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: 操作系统、Python 和相关软件版本
+      placeholder: "例如 Windows 11 / Python 3.12 / SketchUp 2025 / DeepSeek Harness"
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: 最小复现步骤
+      description: "请写明运行的命令、使用的虚构样例或脱敏输入，以及能否重复出现。"
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: 预期表现与实际表现
+      description: "可附脱敏后的报错、report.json 片段或截图。"
+    validations:
+      required: true
+  - type: textarea
+    id: attempts
+    attributes:
+      label: 尝试过的修复与结果
+      description: "记录已尝试的排查、可用的绕法，以及对照样例的验证结果。"
+  - type: checkboxes
+    id: public
+    attributes:
+      label: 发布前确认
+      options:
+        - label: "我确认反馈已脱敏，适合公开。"
+          required: true
