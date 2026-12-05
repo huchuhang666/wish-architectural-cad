@@ -1,5 +1,8 @@
 """Small MCP entrypoint for spec-based Wish jobs."""
 
+from contextlib import redirect_stdout
+from importlib import import_module
+from logging import WARNING, getLogger
 from threading import RLock
 from pathlib import Path
 import sys
@@ -50,6 +53,11 @@ def wish_build(path: str, output: str, photoshop: bool = False, autocad: bool = 
 
 
 def main():
+    # Initialize the native drawing dependency before the Windows stdio event loop.
+    with redirect_stdout(sys.stderr):
+        import_module("numpy")
+    for name in ("ezdxf", "fontTools"):
+        getLogger(name).setLevel(WARNING)
     server.run()
 
 
