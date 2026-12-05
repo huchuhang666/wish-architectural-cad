@@ -6,6 +6,7 @@ import sys
 
 from mcp.server.fastmcp import FastMCP
 
+from .diagnostics import inspect
 from .workflow import run
 from .. import spec
 from ..cli import build_plan, validate_release_spec
@@ -18,6 +19,12 @@ def load(path):
     model = spec.load(Path(path))
     validate_release_spec(model)
     return model
+
+
+@server.tool()
+def wish_doctor(output: str | None = None) -> dict:
+    """Check SketchUp connectivity, the active model, the CAD font and a proposed new output path."""
+    return inspect(Path(output) if output is not None else None)
 
 
 @server.tool()
@@ -36,10 +43,10 @@ def wish_plan(path: str, output: str) -> dict:
 
 @server.tool()
 def wish_build(path: str, output: str, photoshop: bool = False, autocad: bool = False) -> dict:
-    """Build a new SketchUp model, CAD drawings and board. Request Photoshop for an editable PSD."""
+    """Build a new SKP, SketchUp views, CAD drawings and board PNG. Start with both optional flags off."""
     with drawing_lock:
         result, report = run(load(path), Path(output), ps=photoshop, autocad=autocad, log=lambda msg: print(msg, file=sys.stderr))
-    return {"ok": result["ok"], "report": str(report), "issues": result["issues"]}
+    return {key: result[key] for key in ("ok", "core_ok", "issues", "files")} | {"report": str(report)}
 
 
 def main():

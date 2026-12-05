@@ -1,18 +1,29 @@
 # Wish Architectural CAD
 
-建筑方案的可编辑二维制图工具。一份毫米制 JSON 规格生成平面图、四向立面和指定剖面，每张图提供 DXF、PDF 和 PNG。改方案时修改同一份规格再出图。
+用一份毫米制 JSON 规格生成建筑平立剖。在 Windows 上连接桌面版 SketchUp，还可以生成可编辑模型、模型视图和展板。改方案时更新同一份规格，模型与图纸一起重出。
 
-An open-source, spec-driven 2D architectural drafting preview. A JSON building specification produces editable model-space DXF and matching PDF and PNG sheets.
+Generate coordinated architectural drawings, SketchUp models and presentation boards from one building specification.
 
-## SU / CAD / PS 一体化
+## Windows 快速开始 · 生成第一份 SketchUp 模型
 
-Windows 版可从同一份规格生成原生 SketchUp 模型、模型视图、CAD 平立剖和展板。选用 Photoshop 输出时，PSD 保留文字图层和智能对象。也可让 AutoCAD 只读打开生成的 DXF。请看 [桌面联动安装与使用](docs/windows-suite.md)。
+准备 Python 3.10+、中文字体和桌面版 SketchUp。下载源码及发行页的 `wish-suite-bridge.rbz`，在 SketchUp 的扩展程序管理器安装插件。打开空白或已保存模型，选择「扩展程序 → Wish Suite Bridge → Start Bridge」，确认提示后回到 PowerShell。
 
-![小型阅览室的一体化联动展板](examples/reading-room-suite.png)
+在源码目录执行：
 
-## 快速开始
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python -m pip install ".[desktop]"
+.\.venv\Scripts\wish-cad doctor --output build/first-su
+.\.venv\Scripts\wish-cad build examples/bookbar.json --output build/first-su
+```
 
-需要 Python 3.10+ 和可用的中文字体。以下以 PowerShell 为例，在仓库目录执行。
+打开 `build/first-su` 内的 SKP、`views/iso_open.png` 和 `report.json`。书吧随附原生家具组件与木地板贴图，素材随 Python 包安装。默认出图需要打开 SketchUp。需要分层 PSD 或 AutoCAD 只读回开 DXF 时，可在新输出目录分别加 `--ps` 或 `--autocad`。详细步骤见 [桌面联动与 AI 接入](docs/windows-suite.md)。
+
+![庭角书吧的 SketchUp 去顶视图](examples/bookbar-preview.jpg)
+
+## 只要 CAD 平立剖
+
+二维模式只需 Python 3.10+ 和可用的中文字体。在源码目录用 PowerShell 执行：
 
 ```powershell
 python -m venv .venv
@@ -35,7 +46,7 @@ macOS 和 Linux 的虚拟环境命令位于 `.venv/bin/`。如果系统没有检
 
 当前是建筑方案出图预览版。可先看[样例平面](examples/reading-room-preview.png)。DXF 为毫米制 1:1 模型空间图，A 系列图框与标题栏绘制在 PDF 和 PNG 上。打印时使用 PDF 的实际大小。剖面和立面中的楼梯、室外台阶坡道、家具与材料引注需人工补充。图纸供方案推敲和后续深化，工程交付仍需按项目要求复核。
 
-二维模式仅依赖 Python 库。Windows 桌面联动需要对应桌面软件。示例用基础颜色和家具体块。作为 Codex 技能使用时，把整个仓库置于可发现的技能目录，并先在可用的 Python 环境中完成上述安装。使用入口见 [SKILL.md](SKILL.md)。
+二维模式仅依赖 Python 库。Windows 桌面联动需要对应桌面软件。小型阅览室示例使用基础颜色和家具体块，庭角书吧示例可查看随包素材的效果。作为 Codex 技能使用时，把整个仓库置于可发现的技能目录，并先在可用的 Python 环境中完成上述安装。使用入口见 [SKILL.md](SKILL.md)。
 
 开发验证：安装后运行 `python -m unittest discover -s tests -v`。本版已在 Windows / Python 3.12 试跑。
 

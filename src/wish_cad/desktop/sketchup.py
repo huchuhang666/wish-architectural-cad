@@ -11,6 +11,7 @@ import time
 from pathlib import Path
 
 from .bridge import RPC
+from . import assets
 from ..spec import Model
 from .. import curve
 
@@ -107,6 +108,8 @@ def build(m: Model, *, views=True, width=1800, height=1200, shadows=True, log=pr
                 _res(c.call('ops.material.upsert', p))
             for t in TAGS.values():
                 _res(c.call('ops.layer.upsert', {'id': t}))
+            for key, texture in m.textures.items():
+                assets.texture(c, f'MAT_{key}', texture)
         step('材质和标签', mats)
 
         def walls():
@@ -164,12 +167,15 @@ def build(m: Model, *, views=True, width=1800, height=1200, shadows=True, log=pr
 
         def boxes():
             for b in m.boxes:
+                if b.asset:
+                    assets.place(c, b)
+                    continue
                 _res(c.call('ops.primitive.create', {
                     'ai_id': b.id, 'kind': 'box',
                     'dimensions': {'width_mm': b.size[0], 'depth_mm': b.size[1], 'height_mm': b.size[2]},
                     'transform': {'position_mm': list(b.origin()), 'rotation_deg': [0, 0, b.rotation]}}))
         if m.boxes:
-            step(f'体块 {len(m.boxes)} 个', boxes)
+            step(f'家具与体块 {len(m.boxes)} 个', boxes)
 
         def columns():  # 2026-11-19: 柱（方柱 box / 圆柱 cylinder）
             for col in m.columns:
@@ -199,7 +205,8 @@ def build(m: Model, *, views=True, width=1800, height=1200, shadows=True, log=pr
             if m.roof:
                 groups.setdefault(m.roof['material'], []).append(m.roof['id'])
             for b in m.boxes:
-                groups.setdefault(b.material, []).append(b.id)
+                if not b.asset:
+                    groups.setdefault(b.material, []).append(b.id)
             for col in getattr(m, 'columns', []):
                 groups.setdefault(col['material'], []).append(col['id'])
             frames = [f'{o.id}__frame' for o in m.openings if o.frame and o.kind in ('door', 'window')]
@@ -279,6 +286,15 @@ def build(m: Model, *, views=True, width=1800, height=1200, shadows=True, log=pr
         summ = step('重新打开核对', reopen)
         report['reopened'] = {'title': summ.get('title'), 'ai_entity_total': summ.get('ai_entity_total'),
                               'counts': summ.get('ai_entity_counts')}
+        furniture = [b.id for b in m.boxes if b.asset]
+        used_materials = {s.material for s in m.segments} | {s['material'] for s in m.slabs}
+        if m.roof:
+            used_materials.add(m.roof['material'])
+        used_materials.update(b.material for b in m.boxes if not b.asset)
+        used_materials.update(col['material'] for col in m.columns)
+        textures = [f'MAT_{key}' for key in m.textures if key in used_materials]
+        if furniture or textures:
+            report['reopened']['assets'] = assets.verify(c, furniture, textures)
 
 
     backup = skp.with_suffix('.skb')

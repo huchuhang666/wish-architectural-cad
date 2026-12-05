@@ -15,7 +15,7 @@ def run(model, output, ps=False, autocad=False, log=print):
     with desktop_lock():
         output.mkdir(parents=True, exist_ok=False)
         design = replace(model, out_dir=output)
-        result = {"ok": False, "warnings": design.warnings, "issues": [], "files": {}}
+        result = {"ok": False, "core_ok": False, "warnings": design.warnings, "issues": [], "files": {}}
         report = output / "report.json"
         stage = "CAD"
         try:
@@ -24,11 +24,6 @@ def run(model, output, ps=False, autocad=False, log=print):
             result["issues"].extend(cad["issues"])
             if not cad["ok"]:
                 return result, report
-
-            if autocad:
-                stage = "AutoCAD"
-                from .autocad import readback
-                result["autocad"] = readback([sheet["dxf"] for sheet in cad["sheets"].values()])
 
             stage = "SketchUp"
             su = sketchup.build(design, log=log)
@@ -42,12 +37,22 @@ def run(model, output, ps=False, autocad=False, log=print):
             floor = next(sheet for label, sheet in cad["sheets"].items() if label.startswith("plan:"))
             composition = board.layout(design, {"views": su["files"]["views"], "plan_png": floor["png"]})
             result["files"]["board_png"] = board.render_png(composition, output / "board.png")
+            result["core_ok"] = True
+
             if ps:
-                stage = "Photoshop"
-                psd = board.render_psd(composition, output / "board.psd")
-                result["files"]["board_psd"] = psd["psd"]
-                result["photoshop"] = psd["check"]
-            result["ok"] = True
+                try:
+                    psd = board.render_psd(composition, output / "board.psd")
+                    result["files"]["board_psd"] = psd["psd"]
+                    result["photoshop"] = psd["check"]
+                except (OSError, ValueError, RuntimeError, ImportError) as exc:
+                    result["issues"].append(f"Photoshop: {exc}")
+            if autocad:
+                try:
+                    from .autocad import readback
+                    result["autocad"] = readback([sheet["dxf"] for sheet in cad["sheets"].values()])
+                except (OSError, ValueError, RuntimeError, ImportError) as exc:
+                    result["issues"].append(f"AutoCAD: {exc}")
+            result["ok"] = not result["issues"]
         except (OSError, ValueError, RuntimeError, ImportError) as exc:
             result["issues"].append(f"{stage}: {exc}")
         finally:

@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "wish-architectural-cad"
 version = "0.2.1"
-description = "Generate editable architectural plans, elevations, and sections from JSON"
+description = "Generate architectural drawings, SketchUp models, and boards from JSON"
 readme = "README.md"
 requires-python = ">=3.10"
 license = {file = "LICENSE"}
@@ -31,3 +31,6 @@ wish-cad-mcp = "wish_cad.desktop.mcp_server:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+wish_cad = ["data/*.skp", "data/*.jpg", "data/ASSETS.md"]

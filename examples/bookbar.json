@@ -1,0 +1,343 @@
+{
+  "name": "庭角书吧",
+  "defaults": {
+    "wall_thickness": 220,
+    "wall_height": 3300
+  },
+  "outline": [
+    [
+      0,
+      0
+    ],
+    [
+      8050,
+      0
+    ],
+    [
+      8050,
+      1800
+    ],
+    [
+      11600,
+      1800
+    ],
+    [
+      11600,
+      7600
+    ],
+    [
+      0,
+      7600
+    ]
+  ],
+  "wall_material": "sage",
+  "floor_material": "wood_floor_light",
+  "materials": {
+    "sage": "#A5B3AB",
+    "dark": "#41433E",
+    "roof": "#636B64",
+    "wood": "#927150"
+  },
+  "roof": {
+    "kind": "flat",
+    "thickness": 240,
+    "overhang": 550
+  },
+  "openings": [
+    {
+      "id": "ENTRY",
+      "wall": "EXT.0",
+      "kind": "door",
+      "at": 6100,
+      "width": 1550,
+      "height": 2420
+    },
+    {
+      "id": "SOUTH",
+      "wall": "EXT.0",
+      "kind": "window",
+      "repeat": {
+        "count": 2,
+        "start": 800,
+        "step": 2400
+      },
+      "width": 2050,
+      "height": 1960,
+      "sill": 550
+    },
+    {
+      "id": "NORTH",
+      "wall": "EXT.4",
+      "kind": "window",
+      "repeat": {
+        "count": 3,
+        "start": 1050,
+        "step": 3300
+      },
+      "width": 2600,
+      "height": 1770,
+      "sill": 720
+    },
+    {
+      "id": "EAST",
+      "wall": "EXT.3",
+      "kind": "window",
+      "repeat": {
+        "count": 2,
+        "start": 530,
+        "step": 2560
+      },
+      "width": 2200,
+      "height": 1960,
+      "sill": 550
+    },
+    {
+      "id": "WEST",
+      "wall": "EXT.5",
+      "kind": "window",
+      "repeat": {
+        "count": 2,
+        "start": 340,
+        "step": 4200
+      },
+      "width": 2600,
+      "height": 1860,
+      "sill": 620
+    },
+    {
+      "id": "COURT",
+      "wall": "EXT.2",
+      "kind": "window",
+      "at": 750,
+      "width": 2300,
+      "height": 1960,
+      "sill": 550
+    }
+  ],
+  "rooms": [
+    {
+      "name": "书吧",
+      "polygon": [
+        [
+          110,
+          110
+        ],
+        [
+          7940,
+          110
+        ],
+        [
+          7940,
+          1910
+        ],
+        [
+          11490,
+          1910
+        ],
+        [
+          11490,
+          7490
+        ],
+        [
+          110,
+          7490
+        ]
+      ]
+    }
+  ],
+  "boxes": [
+    {
+      "id": "SHELF",
+      "asset": "ph:Shelf_01",
+      "at": [
+        160,
+        3530,
+        0
+      ],
+      "rotation": 90,
+      "repeat": {
+        "count": 3,
+        "step": [
+          0,
+          1120
+        ]
+      }
+    },
+    {
+      "id": "BACK_SHELF",
+      "asset": "ph:Shelf_01",
+      "at": [
+        1050,
+        6850,
+        0
+      ],
+      "repeat": {
+        "count": 3,
+        "step": [
+          1190,
+          0
+        ]
+      }
+    },
+    {
+      "id": "TABLE",
+      "asset": "ph:round_wooden_table_01",
+      "at": [
+        2400,
+        2550,
+        0
+      ],
+      "size": [
+        1250,
+        1250,
+        750
+      ],
+      "repeat": {
+        "count": 2,
+        "step": [
+          0,
+          2650
+        ]
+      }
+    },
+    {
+      "id": "STOOL_S",
+      "asset": "ph:wooden_stool_01",
+      "at": [
+        2740,
+        1920,
+        0
+      ],
+      "repeat": {
+        "count": 2,
+        "step": [
+          0,
+          2650
+        ]
+      }
+    },
+    {
+      "id": "STOOL_W",
+      "asset": "ph:wooden_stool_01",
+      "at": [
+        1800,
+        2860,
+        0
+      ],
+      "repeat": {
+        "count": 2,
+        "step": [
+          0,
+          2650
+        ]
+      }
+    },
+    {
+      "id": "STOOL_E",
+      "asset": "ph:wooden_stool_01",
+      "at": [
+        3660,
+        2860,
+        0
+      ],
+      "repeat": {
+        "count": 2,
+        "step": [
+          0,
+          2650
+        ]
+      }
+    },
+    {
+      "id": "TABLE_E",
+      "asset": "ph:round_wooden_table_01",
+      "at": [
+        9030,
+        4800,
+        0
+      ],
+      "size": [
+        1300,
+        1300,
+        760
+      ]
+    },
+    {
+      "id": "STOOL_ES",
+      "asset": "ph:wooden_stool_01",
+      "at": [
+        9390,
+        4160,
+        0
+      ]
+    },
+    {
+      "id": "STOOL_EN",
+      "asset": "ph:wooden_stool_01",
+      "at": [
+        9390,
+        6040,
+        0
+      ]
+    },
+    {
+      "id": "STOOL_EW",
+      "asset": "ph:wooden_stool_01",
+      "at": [
+        8400,
+        5100,
+        0
+      ]
+    },
+    {
+      "id": "COUNTER",
+      "name": "服务台",
+      "at": [
+        5200,
+        6690,
+        0
+      ],
+      "size": [
+        2500,
+        650,
+        1000
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "id": "A",
+      "from": [
+        2990,
+        -600
+      ],
+      "to": [
+        2990,
+        8200
+      ],
+      "look": "left"
+    }
+  ],
+  "views": [
+    "iso_open",
+    "inside",
+    "iso_back",
+    "eye",
+    "plan"
+  ],
+  "board": {
+    "title": "庭角书吧",
+    "subtitle": "三组阅读座位与转角入口",
+    "hero": "iso_open",
+    "notes": [
+      "沿窗阅读｜书架集中布置",
+      "凹角留出入口前的停留空间"
+    ]
+  },
+  "drawing": {
+    "scale": 100
+  },
+  "site": {
+    "paving": 0
+  }
+}

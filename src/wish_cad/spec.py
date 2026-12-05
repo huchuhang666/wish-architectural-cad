@@ -13,6 +13,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from . import curve
+from .assets import FURNITURE, TEXTURES
 
 HEX = re.compile(r'^#?([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$')
 
@@ -99,6 +100,7 @@ class Box:
     size: tuple        # [dx, dy, dz] before rotation (for assets: the final scaled size)
     rotation: float = 0.0
     material: str = 'wood'
+    asset: str | None = None
 
     def _rot(self):
         r = math.radians(self.rotation)
@@ -141,6 +143,7 @@ class Model:
     grid: dict | None = None                     # 轴网 {'x': [..], 'y': [..]}，None = 自动
     sections: list = field(default_factory=list) # 剖切符号 {id, a, b, look}
     drawing: dict = field(default_factory=dict)  # scale, style, paper, title
+    textures: dict = field(default_factory=dict)  # named materials with packaged SketchUp textures
 
     def segment(self, sid):
         return next((s for s in self.segments if s.id == sid), None)
@@ -285,17 +288,24 @@ def build_model(raw: dict) -> Model:
 
     # ---- material colors
     materials = dict(DEFAULT_MATERIALS)
+    textures = {}
     for key, value in (raw.get('materials') or {}).items():
-        if not _color(value):
-            problems.append(f"Material {key!r} must be a hexadecimal color, for example #AABBCC.")
-            continue
-        materials[key] = '#' + value.strip().lstrip('#')
+        if _color(value):
+            materials[key] = '#' + value.strip().lstrip('#')
+        elif isinstance(value, str) and value in TEXTURES:
+            textures[key] = TEXTURES[value]
+            materials[key] = textures[key][1]
+        else:
+            problems.append(f"Material {key!r} needs a hexadecimal color or a bundled texture ID.")
 
     def mat(key, where):
         if _color(key):
             materials[key] = '#' + key.strip().lstrip('#')
+        elif isinstance(key, str) and key in TEXTURES and key not in materials:
+            textures[key] = TEXTURES[key]
+            materials[key] = textures[key][1]
         elif not isinstance(key, str) or key not in materials:
-            problems.append(f"{where}: unknown material {key!r}. Define a color in materials.")
+            problems.append(f"{where}: unknown material {key!r}. Define a color or use a bundled texture.")
         return key
 
     # ---- exterior outline -> closed wall loop on each level
@@ -552,14 +562,27 @@ def build_model(raw: dict) -> Model:
         bid = str(b.get('id') or f'BOX{bi + 1}')
         at = b.get('at', [0, 0, 0])
         size = b.get('size')
-        if b.get('asset'):
-            problems.append(f"Box {bid!r}: use name and size instead of an asset library ID.")
+        asset = b.get('asset') or None
+        furniture = FURNITURE.get(asset) if isinstance(asset, str) else None
+        if asset is not None and furniture is None:
+            problems.append(f"Box {bid!r}: unknown bundled furniture {asset!r}. See the bookbar example.")
             continue
+        if furniture and size is None:
+            size = list(furniture[2])
         if not (isinstance(size, list) and len(size) == 3):
             problems.append(f'体块 {bid} 的 size 要写 [长x, 宽y, 高z]')
             continue
         for k, v in enumerate(size):
             _num(v, f'体块 {bid} size[{k}]', problems)
+        if furniture:
+            if any(isinstance(v, bool) or not isinstance(v, (int, float)) or not math.isfinite(v) or v <= 0
+                   for v in size):
+                problems.append(f"Box {bid!r}: asset size must contain three finite positive dimensions.")
+                continue
+            scale = min(limit / original for limit, original in zip(size, furniture[2]))
+            size = [original * scale for original in furniture[2]]
+        box_name = b.get('name', furniture[1] if furniture else bid)
+        material = 'wood' if furniture else mat(b.get('material', 'wood'), f'Box {bid}')
         lid = b.get('level')
         z0 = float(at[2]) if len(at) > 2 else 0.0
         if lid in lvl:
@@ -570,9 +593,9 @@ def build_model(raw: dict) -> Model:
             dx, dy = (rep.get('step') or [0, 0])[:2]
             positions = [(float(at[0]) + k * dx, float(at[1]) + k * dy, z0) for k in range(int(rep.get('count', 1)))]
         for k, pos in enumerate(positions):
-            boxes.append(Box(bid if len(positions) == 1 else f'{bid}_{k + 1}', str(b.get('name', bid)), pos,
+            boxes.append(Box(bid if len(positions) == 1 else f'{bid}_{k + 1}', str(box_name), pos,
                              tuple(float(v) for v in size), float(b.get('rotation', 0)),
-                             mat(b.get('material', 'wood'), f'Box {bid}')))
+                             material, asset))
     bids = [b.id for b in boxes]
     if len(set(bids)) != len(bids):
         problems.append(f'体块编号重复：{sorted({x for x in bids if bids.count(x) > 1})}')
@@ -744,7 +767,7 @@ def build_model(raw: dict) -> Model:
         raise SpecError(problems)
 
     return Model(name, out_dir, levels, segments, openings, slabs, roof, boxes, rooms, materials, views,
-                 raw.get('board') or {}, warnings, raw, arcs, columns, stairs, site, grid, sections, draw)
+                 raw.get('board') or {}, warnings, raw, arcs, columns, stairs, site, grid, sections, draw, textures)
 
 
 VIEW_NAMES = ('iso', 'iso_open', 'inside', 'iso_back', 'front', 'back', 'left', 'right', 'plan', 'eye')

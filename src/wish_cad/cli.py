@@ -108,9 +108,16 @@ def main(argv=None):
     full.add_argument("--ps", action="store_true", help="Generate an editable Photoshop PSD.")
     full.add_argument("--autocad", action="store_true", help="Open each generated DXF read-only in AutoCAD.")
     commands.add_parser("desktop-status", help="Verify the active Wish SketchUp bridge.")
+    doctor = commands.add_parser("doctor", help="Check the Python environment, font and active SketchUp model.")
+    doctor.add_argument("--output", type=Path, help="Check a proposed new output directory.")
     args = parser.parse_args(argv)
 
     try:
+        if args.command == "doctor":
+            from .desktop.diagnostics import inspect
+            checks = inspect(args.output)
+            print(json.dumps(checks, ensure_ascii=False, indent=2))
+            return 0 if checks["ok"] else 1
         if args.command == "desktop-status":
             from .desktop.bridge import RPC
             with RPC() as bridge:
