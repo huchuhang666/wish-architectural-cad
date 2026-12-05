@@ -39,6 +39,10 @@ AutoCAD 有多个版本时可用 `WISH_AUTOCAD_PROGID` 指定本机 COM ProgID�
 
 公开版随附三种家具与一张木地板颜色贴图。家具在 `boxes[].asset` 中引用，`at` 是旋转后占地矩形的最小角，`size` 可选，指定后等比缩放到适合的尺寸。可用编号、示例和授权见 [书吧规格](../examples/bookbar.json) 与 [素材来源](../src/wish_cad/data/ASSETS.md)。
 
+## AI 客户端接入
+
+按 [主流 AI 接入与出图指导](ai-clients.md) 配置你的客户端，并复制首次出图或改稿指令。
+
 ## Codex MCP
 
 愿意通过 Codex 运行时，按本地路径调整 [配置示例](../examples/codex-windows.toml) 的 `wish` 配置。它提供 `wish_doctor`、`wish_check`、`wish_plan`、`wish_build`。

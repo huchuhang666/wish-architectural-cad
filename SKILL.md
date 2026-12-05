@@ -11,6 +11,8 @@ description: Generate architectural floor plans, elevations, sections and, on Wi
 - Run `wish-cad plan <spec.json> --output <new-directory>`. Read `report.json`, then inspect whole-sheet PNGs and crowded annotation areas. The report surfaces missing formats and DXF structure issues. Review actual design dimensions, font appearance, and drawing completeness separately.
 - Provide the DXF for editing and the PDF for printing. DXF geometry is in model space. The printed frame is rendered into PDF and PNG.
 
+For host setup and copyable build and revision prompts, see the [AI client guide](docs/ai-clients.md).
+
 ## Windows desktop suite
 
 - Follow [Windows setup](docs/windows-suite.md). Verify readiness with `wish_doctor` or `wish-cad doctor --output <new-directory>` and help the operator resolve any reported SketchUp or font issue.

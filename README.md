@@ -19,6 +19,8 @@ python -m venv .venv
 
 打开 `build/first-su` 内的 SKP、`views/iso_open.png` 和 `report.json`。书吧随附原生家具组件与木地板贴图，素材随 Python 包安装。默认出图需要打开 SketchUp。需要分层 PSD 或 AutoCAD 只读回开 DXF 时，可在新输出目录分别加 `--ps` 或 `--autocad`。详细步骤见 [桌面联动与 AI 接入](docs/windows-suite.md)。
 
+用 Codex、Claude、Gemini、Antigravity、Cursor 或 VS Code 操作时，按 [主流 AI 接入与出图指导](docs/ai-clients.md) 选择客户端。
+
 ![庭角书吧的 SketchUp 去顶视图](examples/bookbar-preview.jpg)
 
 ## 只要 CAD 平立剖
