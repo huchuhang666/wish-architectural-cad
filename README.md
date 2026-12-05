@@ -54,7 +54,7 @@ macOS 和 Linux 的虚拟环境命令位于 `.venv/bin/`。如果系统没有检
 
 ## 遇到问题
 
-先用仓库示例复现，记下版本、步骤和试过的修复。发布版的问题即使有临时绕法，也欢迎反馈。AI 助手的排查、脱敏和提交步骤见 [反馈与维护指南](CONTRIBUTING.md)。
+先用仓库示例复现，记下版本、步骤和试过的修复。发布版的问题即使有临时绕法，也欢迎反馈。AI 助手的排查、脱敏和提交步骤见 [反馈与维护指南](CONTRIBUTING.md)。希望 AI 在发现可复现缺陷后当轮上报，可使用 [会话授权指令](docs/ai-clients.md#让-ai-在发现缺陷时上报)。
 
 [提交 Bug 反馈](https://github.com/huchuhang666/wish-architectural-cad/issues/new?template=bug_report.yml) · [查看已有反馈](https://github.com/huchuhang666/wish-architectural-cad/issues)
 

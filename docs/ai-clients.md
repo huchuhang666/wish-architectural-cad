@@ -131,6 +131,16 @@ Claude Desktop 和 Antigravity 可用这一配置。其他支持本地 stdio 的
 
 网页端负责规格与审图，本机 Wish 执行 Windows 桌面出图。ChatGPT 的自定义 MCP 以远程服务为接入对象，Wish 提供本机 stdio。将出图 PNG 上传回聊天即可请 AI 对照修改前后的入口与家具。[ChatGPT MCP 官方说明](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt)
 
+## 让 AI 在发现缺陷时上报
+
+先让客户端读取 [AGENTS.md](../AGENTS.md) 和 [反馈与维护指南](../CONTRIBUTING.md#ai-协助上报)。会自动加载项目规则的客户端可从仓库目录启动。其他客户端可以把链接和下面的指令一并发到对话里。默认由 AI 脱敏、查重并起草，经你确认后提交。
+
+如果你希望 AI 在本次会话找到可复现的缺陷后直接上报，可以发送下面这句话：
+
+> 我授权你在本次会话把已复现且已脱敏的 Wish 缺陷提交到 huchuhang666/wish-architectural-cad 的 GitHub Issues。遇到报错先看 report.json，用仓库样例在新目录复现。确认是项目缺陷后马上查重并提交，即使本机已有绕法也要反馈。已有同类 Issue 时，只有掌握新证据才补充评论。请只公开版本、最小复现步骤和必要的脱敏报错，不公开项目文件、完整日志或访问凭据。提交后给我 Issue 链接。没有 GitHub 写入工具时，给我脱敏草稿和表单链接。
+
+提交需要客户端已有 GitHub 连接，或由操作者登录本机 GitHub CLI。普通网页聊天也能协助整理复现报告，可使用 [Bug 反馈表单](https://github.com/huchuhang666/wish-architectural-cad/issues/new?template=bug_report.yml) 手动提交。
+
 ## 常见卡点
 
 | 现象 | 怎么查 |
