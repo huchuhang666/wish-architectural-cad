@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "wish-architectural-cad"
-version = "0.2.1"
+version = "0.4.0"
 description = "Generate architectural drawings, SketchUp models, and boards from JSON"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -18,6 +18,12 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+studio = [
+    "manifold3d>=3.1,<4",
+    "shapely>=2,<3",
+    "opencv-python-headless>=4.9,<5",
+    "pypdf>=5,<8",
+]
 desktop = [
     "mcp>=1.20,<2",
     "photoshop-python-api>=0.24,<1; sys_platform == 'win32'",
@@ -33,4 +39,4 @@ wish-cad-mcp = "wish_cad.desktop.mcp_server:main"
 where = ["src"]
 
 [tool.setuptools.package-data]
-wish_cad = ["data/*.skp", "data/*.jpg", "data/ASSETS.md"]
+wish_cad = ["data/*.skp", "data/*.jpg", "data/ASSETS.md", "studio/*.json", "studio/maps/*.jpg", "studio/MATERIALS.md"]

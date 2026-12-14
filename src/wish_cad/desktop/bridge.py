@@ -35,7 +35,7 @@ class RPC:
         return False
 
     def call(self, method, params=None):
-        conn = HTTPConnection("127.0.0.1", self.port, timeout=45)
+        conn = HTTPConnection("127.0.0.1", self.port, timeout=5 if method == "hello" else 45)
         try:
             body = json.dumps({"method": method, "params": params or {}}).encode("utf-8")
             conn.request(

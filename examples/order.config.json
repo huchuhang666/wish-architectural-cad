@@ -1,0 +1,33 @@
+{
+  "project": "Willow",
+  "revision": "01",
+  "required": [
+    "renders",
+    "plan",
+    "section",
+    "elevations",
+    "diagrams"
+  ],
+  "files": {
+    "renders": [
+      "../build/tea/view_01.png",
+      "../build/tea/view_02.png",
+      "../build/tea/view_03.png"
+    ]
+  },
+  "drawings": {
+    "scene": "../build/base/scene.json"
+  },
+  "board": {
+    "images": [
+      "../build/tea/view_01.png",
+      "../build/tea/view_02.png",
+      "../build/tea/view_03.png"
+    ],
+    "title": "柳影茶室",
+    "caption": "细部与空间",
+    "preset": "B-12",
+    "psd": true,
+    "dpi": 90
+  }
+}

@@ -8,7 +8,7 @@
 
 ```powershell
 python -m venv .venv
-.\.venv\Scripts\python -m pip install ".[desktop]"
+.\.venv\Scripts\python -m pip install ".[desktop,studio]"
 .\.venv\Scripts\python tools/package_sketchup.py build/wish-suite-bridge.rbz
 ```
 
@@ -45,6 +45,6 @@ AutoCAD 有多个版本时可用 `WISH_AUTOCAD_PROGID` 指定本机 COM ProgID�
 
 ## Codex MCP
 
-愿意通过 Codex 运行时，按本地路径调整 [配置示例](../examples/codex-windows.toml) 的 `wish` 配置。它提供 `wish_doctor`、`wish_check`、`wish_plan`、`wish_build`。
+愿意通过 Codex 运行时，按本地路径调整 [配置示例](../examples/codex-windows.toml) 的 `wish` 配置。它提供 `wish_doctor`、`wish_check`、`wish_plan`、`wish_build`、`arch_studio`。
 
 直接编辑已有 CAD 文件可另外安装 `.[autocad-mcp]` 并启用示例的 `cad_local`，设定允许访问的工作目录。它来自 [U-C4N/Autocad-MCP](https://github.com/U-C4N/Autocad-MCP)。SketchUp 桥接内复用了 [SAIE](https://github.com/iamahsanmehmood/saie) 的 Ruby 操作，自带原始 MIT 许可。

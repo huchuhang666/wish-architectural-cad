@@ -1,0 +1,131 @@
+{
+  "name": "Willow Studio",
+  "unit": "mm",
+  "plan_z": 4500,
+  "section_x": 4575,
+  "components": [
+    {
+      "id": "DEMO_BASE",
+      "kind": "slab",
+      "at": [
+        0,
+        7160,
+        3120
+      ],
+      "params": {
+        "w": 8600,
+        "d": 3800,
+        "h": 180
+      },
+      "material": "floor"
+    },
+    {
+      "id": "DEMO_WEST",
+      "kind": "wall",
+      "at": [
+        145,
+        7320,
+        3300
+      ],
+      "rotation": 90,
+      "params": {
+        "w": 3420,
+        "d": 145,
+        "h": 3120,
+        "holes": [
+          [
+            880,
+            300,
+            1800,
+            2400
+          ]
+        ]
+      },
+      "material": "plaster"
+    },
+    {
+      "id": "DEMO_NORTH",
+      "kind": "wall",
+      "at": [
+        0,
+        10740,
+        3300
+      ],
+      "params": {
+        "w": 8600,
+        "d": 180,
+        "h": 3120,
+        "holes": [
+          [
+            3020,
+            0,
+            960,
+            2100
+          ]
+        ]
+      },
+      "material": "plaster"
+    },
+    {
+      "id": "DEMO_EAST",
+      "kind": "wall",
+      "at": [
+        8600,
+        7320,
+        3300
+      ],
+      "rotation": 90,
+      "params": {
+        "w": 3420,
+        "d": 145,
+        "h": 3120
+      },
+      "material": "plaster"
+    },
+    {
+      "id": "DEMO_SOUTH",
+      "kind": "wall",
+      "at": [
+        0,
+        7160,
+        3300
+      ],
+      "params": {
+        "w": 8600,
+        "d": 160,
+        "h": 3120
+      },
+      "material": "glass"
+    },
+    {
+      "id": "T2_V1",
+      "kind": "box",
+      "at": [
+        1100,
+        8150,
+        3300
+      ],
+      "params": {
+        "w": 1350,
+        "d": 800,
+        "h": 775
+      },
+      "material": "wood"
+    },
+    {
+      "id": "T2_V2",
+      "kind": "box",
+      "at": [
+        3900,
+        8150,
+        3300
+      ],
+      "params": {
+        "w": 1350,
+        "d": 800,
+        "h": 750
+      },
+      "material": "wood"
+    }
+  ]
+}

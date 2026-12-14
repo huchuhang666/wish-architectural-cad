@@ -1,0 +1,12 @@
+{
+  "before": "tea.json",
+  "after": "tea-775.json",
+  "ids": [
+    "T2_V1"
+  ],
+  "files": {
+    "cad": "../build/base/model.dxf",
+    "blend": "../build/base/model.blend",
+    "presentation": "../build/tea/presentation.blend"
+  }
+}

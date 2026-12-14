@@ -45,11 +45,42 @@ def wish_plan(path: str, output: str) -> dict:
 
 
 @server.tool()
-def wish_build(path: str, output: str, photoshop: bool = False, autocad: bool = False) -> dict:
+def wish_build(
+    path: str, output: str, photoshop: bool = False, autocad: bool = False
+) -> dict:
     """Build a new SKP, SketchUp views, CAD drawings and board PNG. Start with both optional flags off."""
     with drawing_lock:
-        result, report = run(load(path), Path(output), ps=photoshop, autocad=autocad, log=lambda msg: print(msg, file=sys.stderr))
-    return {key: result[key] for key in ("ok", "core_ok", "issues", "files")} | {"report": str(report)}
+        result, report = run(
+            load(path),
+            Path(output),
+            ps=photoshop,
+            autocad=autocad,
+            log=lambda msg: print(msg, file=sys.stderr),
+        )
+    return {key: result[key] for key in ("ok", "core_ok", "issues", "files")} | {
+        "report": str(report)
+    }
+
+
+@server.tool()
+def arch_studio(
+    action: str,
+    config: str | None = None,
+    output: str | None = None,
+    source: str | None = None,
+    style: str | None = None,
+    quality: str | None = None,
+    example: str | None = None,
+) -> dict:
+    """Run portable Wish Studio. Start with catalog or diagnose. Use visual with example=tea for the bundled demo. Use plan before revise. Other actions: sync, lookup, native, assets, deliver, verify, bench, batch. Pass absolute config JSON and a new output directory for writes. Never batch interactive desktop jobs."""
+    try:
+        from ..studio.entry import invoke
+    except ImportError as exc:
+        raise RuntimeError(
+            "Install the [desktop,studio] extras in the same Python environment"
+        ) from exc
+    with drawing_lock, redirect_stdout(sys.stderr):
+        return invoke(action, config, output, source, style, quality, example)
 
 
 def main():

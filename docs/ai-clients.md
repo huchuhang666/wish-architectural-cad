@@ -1,8 +1,16 @@
 # 用 AI 生成和修改 SketchUp 模型
 
-先在 **运行 SketchUp 的同一台 Windows 电脑**解压 GitHub 主分支源码、安装桌面依赖与 SketchUp 扩展，并在一个空白或已保存的模型里启动 Wish Suite Bridge。先按[桌面安装说明](windows-suite.md)跑一次示例，确认本机能生成 SKP。
+先在 **运行 SketchUp 的同一台 Windows 电脑**解压 0.4.0 整包或主分支源码、安装桌面依赖与 SketchUp 扩展，并在一个空白或已保存的模型里启动 Wish Suite Bridge。先按[桌面安装说明](windows-suite.md)跑一次示例，确认本机能生成 SKP。
 
 下文用 `D:/Wish` 作安装路径示例。把它换成你的实际路径。已经配置了其他 MCP 时，只合并 `wish` 条目。Wish 客户端启动本地 `wish-cad-mcp.exe`，无需给 Wish 单独申请模型 API 密钥。配置改完后重新打开客户端或新会话，再查看工具列表。
+
+## 检查是否接入新版
+
+下方的 SketchUp 步骤只用于桌面联动。单独使用 Blender 时，先安装 [Studio](studio.md) 再配置同一个 MCP 即可。旧客户端要把启动路径换到新目录并重启。仅出现四个旧工具时，先检查配置路径和安装环境。
+
+> 请调用 arch_studio，action 先用 catalog，再用 diagnose。确认版本为 0.4.0 且 render_ready 为 true 后，调用 arch_studio(action="visual", example="tea", output="D:/Wish/build/ai-tea-01")。请看三张 view_*.png 并报告实际路径和问题。不要用示例截图代替本次输出。
+
+需要自定义配置时，给 config 传 JSON 文件绝对路径。文件内相对输入路径以 JSON 所在目录为基准。MCP 无法调用时，可以用同一安装目录里的 wish-cad.exe 执行相同 Studio 动作。命令超时先核查已有目录和日志。
 
 ## 按客户端接入
 
@@ -108,7 +116,7 @@ Claude Desktop 和 Antigravity 可用这一配置。其他支持本地 stdio 的
 
 ## 第一条指令 · 生成一份真的 SKP
 
-连接后应能调用 `wish_doctor`、`wish_check`、`wish_plan`、`wish_build`。复制以下内容给 AI，并替换路径：
+连接后应能调用 `wish_doctor`、`wish_check`、`wish_plan`、`wish_build`、`arch_studio`。复制以下内容给 AI，并替换路径：
 
 > 请用 Wish 构建软件自带的庭角书吧。先调用 wish_doctor，输出目录用 D:/Wish/build/ai-bookbar-01。诊断通过后，用 wish_check 校验 D:/Wish/examples/bookbar.json，再调用 wish_build，photoshop 和 autocad 都设为 false。完成后给我 SKP、views/iso_open.png 和 report.json 的路径。检查 report.json 中模型已经重开，家具和贴图数量与示例一致。若你可以看本地图片，请检查去顶鸟瞰里的书架、圆桌和木凳；否则把图片路径发给我核对。某一步失败时，给出阶段、第一条错误和已有文件。
 
@@ -145,7 +153,7 @@ Claude Desktop 和 Antigravity 可用这一配置。其他支持本地 stdio 的
 
 | 现象 | 怎么查 |
 | --- | --- |
-| AI 工具列表没有 `wish` | 检查配置文件、路径、客户端的本地执行环境及 MCP 启用状态。确认装过 `.[desktop]`，重开客户端。 |
+| AI 工具列表没有 `wish` | 检查配置文件、路径、客户端的本地执行环境及 MCP 启用状态。确认装过 `.[desktop,studio]`，重开客户端。 |
 | `wish_doctor` 提示桥接不可用 | 确认 SketchUp 已进入模型窗口，启动 Wish Suite Bridge，并关闭启动提示等对话框。 |
 | 只得到 DXF/PDF/PNG 图纸 | 看调用记录是否运行了 `wish_plan`。需要 SKP 时使用 `wish_build`。 |
 | 已有输出目录被拒绝 | 给这次构建选一个尚不存在的新目录。 |

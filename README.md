@@ -4,6 +4,25 @@
 
 Generate coordinated architectural drawings, SketchUp models and presentation boards from one building specification.
 
+## SU · CAD · PS · Blender 0.4.0
+
+**[下载 Windows 整包](https://github.com/huchuhang666/wish-architectural-cad/releases/download/v0.4.0/su-cad-ps-v0.4.0.zip)** · [版本页与校验值](https://github.com/huchuhang666/wish-architectural-cad/releases/tag/v0.4.0) · [Studio 使用说明](docs/studio.md) · [AI 接入](docs/ai-clients.md)
+
+先选要看的结果。仅复制 SKILL.md 无法安装运行库、素材和桌面桥接。GitHub 自动生成的 Source code 需要另行打包或下载 RBZ。
+
+| 想得到什么 | 运行入口 | 查看结果 |
+| --- | --- | --- |
+| 茶室室内效果图 | 安装后双击 Render-Tea.cmd，需要 Blender | build/tea/view_01.png 至 view_03.png |
+| 可编辑 SketchUp 模型 | 安装并启动 RBZ 后运行下文的 build | .skp 和 views/iso_open.png |
+| 毫米制 CAD 图纸 | plan | DXF、PDF 与 PNG |
+| 局部改稿、批量生产、出展板 | [Studio 示例](docs/studio.md) | result.json 和新版本目录 |
+
+**第一次看效果图**　准备 Windows、64 位 Python 3.12、中文字体和 Blender（实测 5.3）。解压到可写目录，联网双击 `Start-Wish.cmd` 安装依赖。确认诊断里的 `render_ready` 为 true，再双击 `Render-Tea.cmd`。首次输出在 `build/tea`，重跑会另建目录。找不到 Blender 时按[路径说明](docs/studio.md)设置。无需先启动 SketchUp。
+
+![公开茶室样例的 Blender 实渲预览](examples/tea-preview.png)
+
+这是随包茶室专门布置的灯光、软装和机位。自有项目需要按空间重新布置。打开 .blend 时默认是编辑视口，成片请看输出 PNG。[看茶席细节](examples/tea-detail.png)
+
 ## Windows 快速开始 · 生成第一份 SketchUp 模型
 
 准备 Python 3.10+、中文字体和桌面版 SketchUp。下载源码及发行页的 `wish-suite-bridge.rbz`，在 SketchUp 的扩展程序管理器安装插件。打开空白或已保存模型，选择「扩展程序 → Wish Suite Bridge → Start Bridge」，确认提示后回到 PowerShell。
@@ -12,7 +31,7 @@ Generate coordinated architectural drawings, SketchUp models and presentation bo
 
 ```powershell
 python -m venv .venv
-.\.venv\Scripts\python -m pip install ".[desktop]"
+.\.venv\Scripts\python -m pip install ".[desktop,studio]"
 .\.venv\Scripts\wish-cad doctor --output build/first-su
 .\.venv\Scripts\wish-cad build examples/bookbar.json --output build/first-su
 ```
@@ -58,4 +77,4 @@ macOS 和 Linux 的虚拟环境命令位于 `.venv/bin/`。如果系统没有检
 
 [提交 Bug 反馈](https://github.com/huchuhang666/wish-architectural-cad/issues/new?template=bug_report.yml) · [查看已有反馈](https://github.com/huchuhang666/wish-architectural-cad/issues)
 
-许可证为 [MIT](LICENSE)。
+代码使用 [MIT](LICENSE)。素材来源见 [SketchUp 素材](src/wish_cad/data/ASSETS.md) 与 [CC0 贴图清单](src/wish_cad/studio/MATERIALS.md)。

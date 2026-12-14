@@ -110,9 +110,25 @@ def main(argv=None):
     commands.add_parser("desktop-status", help="Verify the active Wish SketchUp bridge.")
     doctor = commands.add_parser("doctor", help="Check the Python environment, font and active SketchUp model.")
     doctor.add_argument("--output", type=Path, help="Check a proposed new output directory.")
+    studio = commands.add_parser("studio", help="Geometry exchange, revision, rendering, assets and delivery")
+    studio.add_argument("action", choices=["catalog","diagnose","lookup","sync","visual","plan","revise","native","assets","deliver","verify","bench","batch"])
+    studio.add_argument("--config",type=Path)
+    studio.add_argument("--source",type=Path)
+    studio.add_argument("--example",choices=["tea"])
+    studio.add_argument("--style")
+    studio.add_argument("--quality",choices=["preview","final"])
+    studio.add_argument("--output",type=Path)
     args = parser.parse_args(argv)
 
     try:
+        if args.command == "studio":
+            try:
+                from .studio.entry import invoke
+                result = invoke(args.action,args.config,args.output,args.source,args.style,args.quality,args.example)
+            except ImportError as exc:
+                raise RuntimeError(f'{exc}. Install the [studio] extra in the same Python environment.') from exc
+            print(json.dumps(result,ensure_ascii=False,indent=2))
+            return 0 if result.get("ok") else 1
         if args.command == "doctor":
             from .desktop.diagnostics import inspect
             checks = inspect(args.output)
@@ -138,6 +154,6 @@ def main(argv=None):
         for issue in report["issues"]:
             print(issue, file=sys.stderr)
         return 0 if report["ok"] else 1
-    except (OSError, ValueError, TypeError, KeyError, IndexError, AttributeError, RuntimeError, ImportError) as exc:
+    except (OSError, ValueError, TypeError, KeyError, IndexError, AttributeError, RuntimeError, ImportError, OverflowError) as exc:
         print(f"wish-cad: {exc}", file=sys.stderr)
         return 1

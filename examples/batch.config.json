@@ -1,0 +1,16 @@
+{
+  "jobs": [
+    {
+      "action": "sync",
+      "config": {
+        "source": "tea.json"
+      }
+    },
+    {
+      "action": "sync",
+      "config": {
+        "source": "tea-775.json"
+      }
+    }
+  ]
+}

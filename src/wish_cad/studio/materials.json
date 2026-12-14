@@ -1,0 +1,548 @@
+{
+  "acg:WoodFloor051": {
+    "source": "ambientCG",
+    "source_id": "WoodFloor051",
+    "kind": "material",
+    "tile_mm": [
+      1800,
+      1800
+    ],
+    "license": "CC0-1.0",
+    "url": "https://ambientcg.com/view?id=WoodFloor051",
+    "maps": {
+      "color": "WoodFloor051_Color.jpg",
+      "roughness": "WoodFloor051_Roughness.jpg",
+      "normal": "WoodFloor051_NormalGL.jpg"
+    },
+    "sha256": {
+      "color": "9308f225e9e619e6c25e986df5866381e7451622e3c529bcb76434d4940be53f",
+      "roughness": "06c7505ff1c567cc05ea20f2bd5aa14c10a8b645938bee1f0016533cb46c4d09",
+      "normal": "0ef5cbfaaf33ece0a9948e7bcabfbc2c53c7c4fc0dcf4a3027391d71ec322e63"
+    }
+  },
+  "acg:Concrete034": {
+    "source": "ambientCG",
+    "source_id": "Concrete034",
+    "kind": "material",
+    "tile_mm": [
+      1100,
+      550
+    ],
+    "license": "CC0-1.0",
+    "url": "https://ambientcg.com/view?id=Concrete034",
+    "maps": {
+      "color": "Concrete034_Color.jpg",
+      "roughness": "Concrete034_Roughness.jpg",
+      "normal": "Concrete034_NormalGL.jpg"
+    },
+    "sha256": {
+      "color": "22da63bdfcae7632373cb7097222f4814672961264e367691302a87ab97b7cf6",
+      "roughness": "21df8f15a5f9573c866a76d6ef1652aaa14539cade68018324d5a3639c6ff5f5",
+      "normal": "6d44438f80e70294242bcb612584d08f3da30f62ba7180379a81d9b03b0c3135"
+    }
+  },
+  "acg:Bricks104": {
+    "source": "ambientCG",
+    "source_id": "Bricks104",
+    "kind": "material",
+    "tile_mm": [
+      2000,
+      2000
+    ],
+    "license": "CC0-1.0",
+    "url": "https://ambientcg.com/view?id=Bricks104",
+    "maps": {
+      "color": "Bricks104_Color.jpg",
+      "roughness": "Bricks104_Roughness.jpg",
+      "normal": "Bricks104_NormalGL.jpg"
+    },
+    "sha256": {
+      "color": "a9a3be4a1c6cbe1661d8aafea318794020d8f2b325ad29a166aaecf9ec2be2a3",
+      "roughness": "0d75794e7ba3577f86b059c98b41e96c5cbc7e0262b1a8ba53fc57abfb274b2d",
+      "normal": "c59cb9837533ac5dfb396e90f35d61c9221dc0d2cf606f56d51a91f28bc3dbad"
+    }
+  },
+  "acg:Plaster001": {
+    "source": "ambientCG",
+    "source_id": "Plaster001",
+    "kind": "material",
+    "tile_mm": [
+      2000,
+      2000
+    ],
+    "license": "CC0-1.0",
+    "url": "https://ambientcg.com/view?id=Plaster001",
+    "maps": {
+      "color": "Plaster001_Color.jpg",
+      "roughness": "Plaster001_Roughness.jpg",
+      "normal": "Plaster001_NormalGL.jpg"
+    },
+    "sha256": {
+      "color": "2593d0d6ad6e46e50a12b62d4e08ad14198f294de3f07db83fe1400f3153a8f8",
+      "roughness": "ca0cb9b27442adc6d5c420e8af4a626d98fbc787d9cae7574de92a2e8e262a5e",
+      "normal": "74425a5e896c1ef71e1cb9f7ee3220e6f14a0ba803c61374dc46408d26210d0f"
+    }
+  },
+  "acg:Tiles040": {
+    "source": "ambientCG",
+    "source_id": "Tiles040",
+    "kind": "material",
+    "tile_mm": [
+      2000,
+      2000
+    ],
+    "license": "CC0-1.0",
+    "url": "https://ambientcg.com/view?id=Tiles040",
+    "maps": {
+      "color": "Tiles040_Color.jpg",
+      "roughness": "Tiles040_Roughness.jpg",
+      "normal": "Tiles040_NormalGL.jpg"
+    },
+    "sha256": {
+      "color": "bf21cae6679dc39bce088c54276e0c8a25eafa7d2ab7742d61f10e94a54bdf20",
+      "roughness": "973313127659722263c268623e2d02217c49a425fec64ba1f73c6ddef53cadb3",
+      "normal": "370108d63992a1a1e742e876a1b5304af55130bf63f00608882995ab57e8cb6f"
+    }
+  },
+  "acg:Tiles141": {
+    "source": "ambientCG",
+    "source_id": "Tiles141",
+    "kind": "material",
+    "tile_mm": [
+      2000,
+      2000
+    ],
+    "license": "CC0-1.0",
+    "url": "https://ambientcg.com/view?id=Tiles141",
+    "maps": {
+      "color": "Tiles141_Color.jpg",
+      "roughness": "Tiles141_Roughness.jpg",
+      "normal": "Tiles141_NormalGL.jpg"
+    },
+    "sha256": {
+      "color": "272fceae4c1e935f6891f4e349f8c148a2457aa0ca47d3fff5e7c59ba1995e6b",
+      "roughness": "749b56675138cec3feaa73b16b95ec57d28bdf2f3a34fa2c8d6b871df9ab7654",
+      "normal": "8f5f9510674af27ab0f02e5f2b2c313129df48cda903a85b79214b77d6a2cebe"
+    }
+  },
+  "acg:Metal009": {
+    "source": "ambientCG",
+    "source_id": "Metal009",
+    "kind": "material",
+    "tile_mm": [
+      2000,
+      2000
+    ],
+    "license": "CC0-1.0",
+    "url": "https://ambientcg.com/view?id=Metal009",
+    "maps": {
+      "color": "Metal009_Color.jpg",
+      "roughness": "Metal009_Roughness.jpg",
+      "normal": "Metal009_NormalGL.jpg"
+    },
+    "sha256": {
+      "color": "1e0ca2cbfefb042a31db8f34a18010070a54a4898ae12406a249af497dec4b58",
+      "roughness": "77a1cb2c1fa0bf817c58189d38da6613d9ab357562762175c9eaee50adabd371",
+      "normal": "9097d57d2b9da0a5e69a41064f1a2eb87d9250469c5af17063c69de0ea102620"
+    }
+  },
+  "acg:Fabric086": {
+    "source": "ambientCG",
+    "source_id": "Fabric086",
+    "kind": "material",
+    "tile_mm": [
+      2000,
+      2000
+    ],
+    "license": "CC0-1.0",
+    "url": "https://ambientcg.com/view?id=Fabric086",
+    "maps": {
+      "color": "Fabric086_Color.jpg",
+      "roughness": "Fabric086_Roughness.jpg",
+      "normal": "Fabric086_NormalGL.jpg"
+    },
+    "sha256": {
+      "color": "dcc39d93b3fbde51b9565f251d5af94d5412f8f676c1eaba2c6da636cacd8ef5",
+      "roughness": "4f8b7644eb196b0a4c170c763188fcd5076f1dfd3180a4b0bf5f7446d5b8da35",
+      "normal": "d25516d9f3a3dc02cb5d32d7f7aaf3a33a586931b644afbffae3e9742e68bcbb"
+    }
+  },
+  "acg:Grass005": {
+    "source": "ambientCG",
+    "source_id": "Grass005",
+    "kind": "material",
+    "tile_mm": [
+      2000,
+      2000
+    ],
+    "license": "CC0-1.0",
+    "url": "https://ambientcg.com/view?id=Grass005",
+    "maps": {
+      "color": "Grass005_Color.jpg",
+      "roughness": "Grass005_Roughness.jpg",
+      "normal": "Grass005_NormalGL.jpg"
+    },
+    "sha256": {
+      "color": "3ea2d6a67128f15ad47576477a7f539e84a4e930a35a8d9dd3d21cb19a636096",
+      "roughness": "5429ed39fbd5904e67067bbd98b96db7ba55aa250aa7b521042d6f0becfbddfe",
+      "normal": "97045af1fbe3ecd9b6823b16b3a80a9f7599f1a2b24e920a1cb9abfde3f484d0"
+    }
+  },
+  "acg:PavingStones151": {
+    "source": "ambientCG",
+    "source_id": "PavingStones151",
+    "kind": "material",
+    "tile_mm": [
+      5400,
+      5400
+    ],
+    "license": "CC0-1.0",
+    "url": "https://ambientcg.com/view?id=PavingStones151",
+    "maps": {
+      "color": "PavingStones151_Color.jpg",
+      "roughness": "PavingStones151_Roughness.jpg",
+      "normal": "PavingStones151_NormalGL.jpg"
+    },
+    "sha256": {
+      "color": "a9070538ae18c0e9de86730566bce6b0d699a250e21aedbbe2a58f149ce2724b",
+      "roughness": "0f888f2e62387b1c9f2fa2144a401bb3af4d99ac525d91df8a30fab819c009dd",
+      "normal": "82dc34292d7f0c441b75edb235bf96173e739ff46521d9b21c32985f8f0a2766"
+    }
+  },
+  "acg:Marble012": {
+    "source": "ambientCG",
+    "source_id": "Marble012",
+    "kind": "material",
+    "tile_mm": [
+      2000,
+      2000
+    ],
+    "license": "CC0-1.0",
+    "url": "https://ambientcg.com/view?id=Marble012",
+    "maps": {
+      "color": "Marble012_Color.jpg",
+      "roughness": "Marble012_Roughness.jpg",
+      "normal": "Marble012_NormalGL.jpg"
+    },
+    "sha256": {
+      "color": "0896405cc24b98fad050433488db3917cf632d875e09632abdc873fbb0485827",
+      "roughness": "7c8ed38c226a891f556ff528ca02d49c0fbfca56d6e68991985ef4325be01072",
+      "normal": "064c660aafc62c288f35c90616d2f06f72d0ef27b9f43b2e5df516e0fe0e5ff1"
+    }
+  },
+  "acg:RoofingTiles013A": {
+    "source": "ambientCG",
+    "source_id": "RoofingTiles013A",
+    "kind": "material",
+    "tile_mm": [
+      2900,
+      2900
+    ],
+    "license": "CC0-1.0",
+    "url": "https://ambientcg.com/view?id=RoofingTiles013A",
+    "maps": {
+      "color": "RoofingTiles013A_Color.jpg",
+      "roughness": "RoofingTiles013A_Roughness.jpg",
+      "normal": "RoofingTiles013A_NormalGL.jpg"
+    },
+    "sha256": {
+      "color": "c193aec1c1d5b6ad9e68d57a1cae99ffc205e04fda7452651be07aab82f11025",
+      "roughness": "a2a352089b89477f8f34aa28568f4e70621f830f2d2f112287e7be0fd06ce831",
+      "normal": "5ee05de64ca55a13be72b7c450b812e4f4bc95198d7170bf637fa256737fea13"
+    }
+  },
+  "acg:WoodFloor066A": {
+    "source": "ambientCG",
+    "source_id": "WoodFloor066A",
+    "kind": "material",
+    "tile_mm": [
+      2000,
+      2000
+    ],
+    "license": "CC0-1.0",
+    "url": "https://ambientcg.com/view?id=WoodFloor066A",
+    "maps": {
+      "color": "WoodFloor066A_Color.jpg",
+      "roughness": "WoodFloor066A_Roughness.jpg",
+      "normal": "WoodFloor066A_NormalGL.jpg"
+    },
+    "sha256": {
+      "color": "2defe8af02ded0aa83ba22dbcef0a4d28dbefeb7871a583173bb3157ff82c7d7",
+      "roughness": "8efa9c4f15f766adaae970fa9558ec8b793c63a99c574bd569bc809beca52be0",
+      "normal": "2a5901c89e36bf5623d2e3d4ecc8aeae6218d29a954c2dba556d18c07022b37e"
+    }
+  },
+  "acg:Wood094": {
+    "source": "ambientCG",
+    "source_id": "Wood094",
+    "kind": "material",
+    "tile_mm": [
+      2000,
+      2000
+    ],
+    "license": "CC0-1.0",
+    "url": "https://ambientcg.com/view?id=Wood094",
+    "maps": {
+      "color": "Wood094_Color.jpg",
+      "roughness": "Wood094_Roughness.jpg",
+      "normal": "Wood094_NormalGL.jpg"
+    },
+    "sha256": {
+      "color": "1dfa869a192926f6c83909f2833fce9be5a22645c38dff2f91e97b104716a882",
+      "roughness": "f46c263b1b29b5ed16ed1289fed47dce1191fbe3aefacfc8ebae85496859141d",
+      "normal": "5dfd68474219602314a6f87f16b1bbd21eb918dbad31452a85a314a06e919933"
+    }
+  },
+  "acg:Wood089": {
+    "source": "ambientCG",
+    "source_id": "Wood089",
+    "kind": "material",
+    "tile_mm": [
+      2000,
+      2000
+    ],
+    "license": "CC0-1.0",
+    "url": "https://ambientcg.com/view?id=Wood089",
+    "maps": {
+      "color": "Wood089_Color.jpg",
+      "roughness": "Wood089_Roughness.jpg",
+      "normal": "Wood089_NormalGL.jpg"
+    },
+    "sha256": {
+      "color": "ef64de57b752245b7aed17d1633a164ce700b32055c3bf96fc73a4d8044aa564",
+      "roughness": "997ff54b0891c7fa1aa7afa1839087fd34ebfbc633f587c7d0776c2818671ee7",
+      "normal": "7ec7df91bf523c973432707ea26aff7aa7f4d29c7b1a8533dc73c1479a3d662f"
+    }
+  },
+  "acg:Travertine009": {
+    "source": "ambientCG",
+    "source_id": "Travertine009",
+    "kind": "material",
+    "tile_mm": [
+      1200,
+      1200
+    ],
+    "license": "CC0-1.0",
+    "url": "https://ambientcg.com/view?id=Travertine009",
+    "maps": {
+      "color": "Travertine009_Color.jpg",
+      "roughness": "Travertine009_Roughness.jpg",
+      "normal": "Travertine009_NormalGL.jpg"
+    },
+    "sha256": {
+      "color": "24a5b87800fa2f04b861bbd6489b64f3add7003a4b1a037cb48c98280f6f7a77",
+      "roughness": "35eee14798f42b929baced6938997b164297a3ba40f8bae0cf4d64e9dad5f598",
+      "normal": "02e7c5afd3512abc4d6c3e6e49e2680d12bbdb67486ae1fbd28e06f00a8da35c"
+    }
+  },
+  "acg:Leather037": {
+    "source": "ambientCG",
+    "source_id": "Leather037",
+    "kind": "material",
+    "tile_mm": [
+      2000,
+      2000
+    ],
+    "license": "CC0-1.0",
+    "url": "https://ambientcg.com/view?id=Leather037",
+    "maps": {
+      "color": "Leather037_Color.jpg",
+      "roughness": "Leather037_Roughness.jpg",
+      "normal": "Leather037_NormalGL.jpg"
+    },
+    "sha256": {
+      "color": "845ea0e36306aa1065ed8c52c64aa91b404d0c5f8c77902e42e47b6716a6c527",
+      "roughness": "b693a29eb254e875fd6e4edeb677c674d452f3795ba0f73b0e5a2faeb4213765",
+      "normal": "d5b725b8668bcde4993ef19263dffe6ce2f75567aeb0cb360a8a9e329af43754"
+    }
+  },
+  "acg:Carpet016": {
+    "source": "ambientCG",
+    "source_id": "Carpet016",
+    "kind": "material",
+    "tile_mm": [
+      1700,
+      1700
+    ],
+    "license": "CC0-1.0",
+    "url": "https://ambientcg.com/view?id=Carpet016",
+    "maps": {
+      "color": "Carpet016_Color.jpg",
+      "roughness": "Carpet016_Roughness.jpg",
+      "normal": "Carpet016_NormalGL.jpg"
+    },
+    "sha256": {
+      "color": "2f9de99fd25044a33a4253265893165b6d6a22e6045d7958f7b1f1e0e3c81c8a",
+      "roughness": "ab0c1bc3fb9305d75266581fb220dc817371e16752e2ea16ab687ae4698856b7",
+      "normal": "c88097b8e3386f5c7e0e680c1560502f289ba3b99e41bc2feb4f581812ca67f7"
+    }
+  },
+  "acg:Gravel043": {
+    "source": "ambientCG",
+    "source_id": "Gravel043",
+    "kind": "material",
+    "tile_mm": [
+      1600,
+      1600
+    ],
+    "license": "CC0-1.0",
+    "url": "https://ambientcg.com/view?id=Gravel043",
+    "maps": {
+      "color": "Gravel043_Color.jpg",
+      "roughness": "Gravel043_Roughness.jpg",
+      "normal": "Gravel043_NormalGL.jpg"
+    },
+    "sha256": {
+      "color": "2b96cbcf9f13633f09c0cab96ccba91bc41a6413fd9a8c1b060a332b103686d3",
+      "roughness": "a84855870928165c39722ff04cc8a8bf2c3ea1a8321680ffd45d7bd110660f9a",
+      "normal": "046d3ac1eda4bf4ee39df0f68c5c27af7eac97fbcef4b691972c20b7812e3f79"
+    }
+  },
+  "acg:CorrugatedSteel009": {
+    "source": "ambientCG",
+    "source_id": "CorrugatedSteel009",
+    "kind": "material",
+    "tile_mm": [
+      2000,
+      2000
+    ],
+    "license": "CC0-1.0",
+    "url": "https://ambientcg.com/view?id=CorrugatedSteel009",
+    "maps": {
+      "color": "CorrugatedSteel009_Color.jpg",
+      "roughness": "CorrugatedSteel009_Roughness.jpg",
+      "normal": "CorrugatedSteel009_NormalGL.jpg"
+    },
+    "sha256": {
+      "color": "9c1853b997f9559e41380fa8dbaadae3dcdd6399683e281fe05f4507f6d0a1b3",
+      "roughness": "d2552665ac25cabb4e4ee62a9ea024ccb942b0a11fb5b5e9917870506cc7c925",
+      "normal": "59df9e399cf9ea3f0f5aefbbd27bb082744f708f8acfcba23e6508122d9af435"
+    }
+  },
+  "acg:Concrete046": {
+    "source": "ambientCG",
+    "source_id": "Concrete046",
+    "kind": "material",
+    "tile_mm": [
+      2400,
+      2400
+    ],
+    "license": "CC0-1.0",
+    "url": "https://ambientcg.com/view?id=Concrete046",
+    "maps": {
+      "color": "Concrete046_Color.jpg",
+      "roughness": "Concrete046_Roughness.jpg",
+      "normal": "Concrete046_NormalGL.jpg"
+    },
+    "sha256": {
+      "color": "944920749ba8d9548aae75364b43b9a336a30ce4f139f6660f300be6cf90971b",
+      "roughness": "28f43efc728c5d3224d0d676f6abdbc6211b5b16578ec26b7533f569aec134fd",
+      "normal": "3a1b67763c78d8899cce79bd3424ad457528d3517bdb5d66bd77cf755d33ee85"
+    }
+  },
+  "acg:WoodSiding008": {
+    "source": "ambientCG",
+    "source_id": "WoodSiding008",
+    "kind": "material",
+    "tile_mm": [
+      2000,
+      2000
+    ],
+    "license": "CC0-1.0",
+    "url": "https://ambientcg.com/view?id=WoodSiding008",
+    "maps": {
+      "color": "WoodSiding008_Color.jpg",
+      "roughness": "WoodSiding008_Roughness.jpg",
+      "normal": "WoodSiding008_NormalGL.jpg"
+    },
+    "sha256": {
+      "color": "b3c30a6341f059f5b10cfafec0f6ea48222c3850a92e31008b02e35a91b2900d",
+      "roughness": "18fcd03edf74197f85a23dceaa4a9758c3e024e25d695e940f08e39fe0d7fb20",
+      "normal": "c27bf74309954f89b058e93babc93b693d8af499d2bcdfedae744ffd09551839"
+    }
+  },
+  "acg:PaintedPlaster017": {
+    "source": "ambientCG",
+    "source_id": "PaintedPlaster017",
+    "kind": "material",
+    "tile_mm": [
+      2000,
+      2000
+    ],
+    "license": "CC0-1.0",
+    "url": "https://ambientcg.com/view?id=PaintedPlaster017",
+    "maps": {
+      "color": "PaintedPlaster017_Color.jpg",
+      "roughness": "PaintedPlaster017_Roughness.jpg",
+      "normal": "PaintedPlaster017_NormalGL.jpg"
+    },
+    "sha256": {
+      "color": "95c566429863a5f53bef5dc3a39e3fd1293365367f9d2c29a3e1f88e77d1ba91",
+      "roughness": "f4227ab25b944b3351a0caf64ff18871ff17186a819bab86e8f1936ec0ecca37",
+      "normal": "5f5fecc60b575117e848c9833481a2d3ba3717050027b545537e2564024f29bd"
+    }
+  },
+  "acg:Cork004": {
+    "source": "ambientCG",
+    "source_id": "Cork004",
+    "kind": "material",
+    "tile_mm": [
+      2000,
+      2000
+    ],
+    "license": "CC0-1.0",
+    "url": "https://ambientcg.com/view?id=Cork004",
+    "maps": {
+      "color": "Cork004_Color.jpg",
+      "roughness": "Cork004_Roughness.jpg",
+      "normal": "Cork004_NormalGL.jpg"
+    },
+    "sha256": {
+      "color": "264e64a2928c3ee182ac3ad80cc2fe5b7a33318f01a3efd25ad9b814c586502e",
+      "roughness": "a026f09d7241d4a955ea4854ae650235c9a6e07d062ba7cb6a164d532d79a430",
+      "normal": "21309ab3abf53fc1fcea1a3542be2379d1fbeedde09ababd1918a95971de1b05"
+    }
+  },
+  "acg:Tiles071": {
+    "source": "ambientCG",
+    "source_id": "Tiles071",
+    "kind": "material",
+    "tile_mm": [
+      450,
+      450
+    ],
+    "license": "CC0-1.0",
+    "url": "https://ambientcg.com/view?id=Tiles071",
+    "maps": {
+      "color": "Tiles071_Color.jpg",
+      "roughness": "Tiles071_Roughness.jpg",
+      "normal": "Tiles071_NormalGL.jpg"
+    },
+    "sha256": {
+      "color": "1fc3eca5916ca7167890655e93a0a5a0fb8e7c30663b50b2f00efc5135b5f08f",
+      "roughness": "4ccf4450ab796620c7024e27187a37eef3bbfc92553022f3803606b7ad799c5e",
+      "normal": "61ede7da851433f56bafeaf7209e8d613326238af79e163aef5db223575be6c2"
+    }
+  },
+  "acg:Bricks097": {
+    "source": "ambientCG",
+    "source_id": "Bricks097",
+    "kind": "material",
+    "tile_mm": [
+      2000,
+      2000
+    ],
+    "license": "CC0-1.0",
+    "url": "https://ambientcg.com/view?id=Bricks097",
+    "maps": {
+      "color": "Bricks097_Color.jpg",
+      "roughness": "Bricks097_Roughness.jpg",
+      "normal": "Bricks097_NormalGL.jpg"
+    },
+    "sha256": {
+      "color": "ec659e3a0ae190e357cc9fbc6ef05d14f46095670995ed6aad58b2326c57c857",
+      "roughness": "9cebdc6514b1e6f0ae2e007a5471f3ffa5a16009191415d3735e1ff649365cc2",
+      "normal": "5f31d1da0b7ebfd5d0aa3bcff9177cfbc4bcde4b04fb9e8f57f562c76b2925f7"
+    }
+  }
+}
